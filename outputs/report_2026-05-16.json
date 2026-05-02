@@ -1,0 +1,189 @@
+{
+  "generated_at": "2026-05-16",
+  "total_projects": 6,
+  "alerts_triggered": 4,
+  "projects": [
+    {
+      "project_id": 1,
+      "project_name": "Data Migration",
+      "composite_score": 7.75,
+      "dimensions": {
+        "milestone": 8.0,
+        "velocity": 10.0,
+        "eod": 10.0,
+        "team_size": 8.0,
+        "deadline": 1.0
+      },
+      "raw_metrics": {
+        "milestone_pct": 86.25,
+        "velocity_pct": 95.06,
+        "eod_consistency": 90.0,
+        "team_size": 6,
+        "deadline": "2026-05-04",
+        "days_to_deadline": -12
+      },
+      "score_delta": 0.0,
+      "trend": "STABLE",
+      "alert": {
+        "level": "OK",
+        "triggered": false,
+        "hints": [
+          "Deadline risk (-12 days remaining)"
+        ]
+      }
+    },
+    {
+      "project_id": 2,
+      "project_name": "API Refactoring",
+      "composite_score": 4.45,
+      "dimensions": {
+        "milestone": 3.0,
+        "velocity": 4.0,
+        "eod": 4.0,
+        "team_size": 6.0,
+        "deadline": 8.0
+      },
+      "raw_metrics": {
+        "milestone_pct": 31.25,
+        "velocity_pct": 45.83,
+        "eod_consistency": 40.0,
+        "team_size": 4,
+        "deadline": "2026-06-15",
+        "days_to_deadline": 30
+      },
+      "score_delta": 0.0,
+      "trend": "STABLE",
+      "alert": {
+        "level": "WARNING",
+        "triggered": true,
+        "hints": [
+          "Low milestone completion (31.25%)",
+          "Low task velocity (45.83%)",
+          "Poor EOD consistency (40.0%)"
+        ]
+      }
+    },
+    {
+      "project_id": 3,
+      "project_name": "Auth Service Overhaul",
+      "composite_score": 5.2,
+      "dimensions": {
+        "milestone": 4.0,
+        "velocity": 4.0,
+        "eod": 6.0,
+        "team_size": 4.0,
+        "deadline": 10.0
+      },
+      "raw_metrics": {
+        "milestone_pct": 47.5,
+        "velocity_pct": 40.62,
+        "eod_consistency": 70.0,
+        "team_size": 3,
+        "deadline": "2026-07-30",
+        "days_to_deadline": 75
+      },
+      "score_delta": 0.0,
+      "trend": "STABLE",
+      "alert": {
+        "level": "WARNING",
+        "triggered": true,
+        "hints": [
+          "Low milestone completion (47.5%)",
+          "Low task velocity (40.62%)",
+          "Small team (3 members)"
+        ]
+      }
+    },
+    {
+      "project_id": 4,
+      "project_name": "Internal Dashboard",
+      "composite_score": 4.75,
+      "dimensions": {
+        "milestone": 3.0,
+        "velocity": 4.0,
+        "eod": 4.0,
+        "team_size": 6.0,
+        "deadline": 10.0
+      },
+      "raw_metrics": {
+        "milestone_pct": 38.75,
+        "velocity_pct": 50.0,
+        "eod_consistency": 40.0,
+        "team_size": 5,
+        "deadline": "2026-08-01",
+        "days_to_deadline": 77
+      },
+      "score_delta": 0.0,
+      "trend": "STABLE",
+      "alert": {
+        "level": "WARNING",
+        "triggered": true,
+        "hints": [
+          "Low milestone completion (38.75%)",
+          "Low task velocity (50.0%)",
+          "Poor EOD consistency (40.0%)"
+        ]
+      }
+    },
+    {
+      "project_id": 5,
+      "project_name": "Design System",
+      "composite_score": 4.25,
+      "dimensions": {
+        "milestone": 4.0,
+        "velocity": 4.0,
+        "eod": 6.0,
+        "team_size": 8.0,
+        "deadline": 1.0
+      },
+      "raw_metrics": {
+        "milestone_pct": 43.75,
+        "velocity_pct": 53.57,
+        "eod_consistency": 70.0,
+        "team_size": 7,
+        "deadline": "2026-05-07",
+        "days_to_deadline": -9
+      },
+      "score_delta": -0.15,
+      "trend": "STABLE",
+      "alert": {
+        "level": "WARNING",
+        "triggered": true,
+        "hints": [
+          "Low milestone completion (43.75%)",
+          "Low task velocity (53.57%)",
+          "Deadline risk (-9 days remaining)"
+        ]
+      }
+    },
+    {
+      "project_id": 6,
+      "project_name": "Mobile App v2",
+      "composite_score": 7.9,
+      "dimensions": {
+        "milestone": 4.0,
+        "velocity": 10.0,
+        "eod": 10.0,
+        "team_size": 10.0,
+        "deadline": 10.0
+      },
+      "raw_metrics": {
+        "milestone_pct": 57.5,
+        "velocity_pct": 90.0,
+        "eod_consistency": 95.0,
+        "team_size": 8,
+        "deadline": "2026-09-01",
+        "days_to_deadline": 108
+      },
+      "score_delta": 0.0,
+      "trend": "STABLE",
+      "alert": {
+        "level": "OK",
+        "triggered": false,
+        "hints": [
+          "Low milestone completion (57.5%)"
+        ]
+      }
+    }
+  ]
+}
