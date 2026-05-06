@@ -1,0 +1,217 @@
+{
+  "generated_at": "2026-05-06",
+  "total_projects": 3,
+  "alerts_triggered": 1,
+  "status_summary": {
+    "completed": 0,
+    "in_progress": 3,
+    "overdue": 0,
+    "not_started": 0
+  },
+  "projects": [
+    {
+      "project_id": 1,
+      "project_name": "Data Migration",
+      "composite_score": 6.4,
+      "dimensions": {
+        "completion": 6.0,
+        "velocity": 6.0,
+        "eod": 10.0,
+        "team_size": 4.0,
+        "deadline": 6.0
+      },
+      "raw_metrics": {
+        "completion_pct": 66.67,
+        "velocity_pct": 67.5,
+        "eod_consistency": 95.0,
+        "team_size": 3,
+        "deadline": "2026-05-30",
+        "days_to_deadline": 24
+      },
+      "project_status": "in_progress",
+      "member_eod": [
+        {
+          "member": "Alice",
+          "submitted": 19,
+          "total": 20,
+          "rate_pct": 95.0,
+          "missed_dates": "2026-04-21"
+        },
+        {
+          "member": "Bob",
+          "submitted": 19,
+          "total": 20,
+          "rate_pct": 95.0,
+          "missed_dates": "2026-04-24"
+        },
+        {
+          "member": "Carol",
+          "submitted": 19,
+          "total": 20,
+          "rate_pct": 95.0,
+          "missed_dates": "2026-04-25"
+        }
+      ],
+      "task_breakdown": [
+        {
+          "member": "Alice",
+          "total_tasks": 3,
+          "done": 2,
+          "in_progress": 1,
+          "avg_days_to_complete": 3.0
+        },
+        {
+          "member": "Bob",
+          "total_tasks": 3,
+          "done": 2,
+          "in_progress": 1,
+          "avg_days_to_complete": 3.5
+        },
+        {
+          "member": "Carol",
+          "total_tasks": 3,
+          "done": 2,
+          "in_progress": 1,
+          "avg_days_to_complete": 4.0
+        }
+      ],
+      "score_delta": 0.0,
+      "trend": "STABLE",
+      "alert": {
+        "level": "OK",
+        "triggered": false,
+        "hints": [
+          "Small team (3 members)"
+        ]
+      }
+    },
+    {
+      "project_id": 2,
+      "project_name": "API Refactoring",
+      "composite_score": 4.6,
+      "dimensions": {
+        "completion": 4.0,
+        "velocity": 4.0,
+        "eod": 4.0,
+        "team_size": 4.0,
+        "deadline": 8.0
+      },
+      "raw_metrics": {
+        "completion_pct": 50.0,
+        "velocity_pct": 50.0,
+        "eod_consistency": 47.5,
+        "team_size": 2,
+        "deadline": "2026-06-15",
+        "days_to_deadline": 40
+      },
+      "project_status": "in_progress",
+      "member_eod": [
+        {
+          "member": "Eva",
+          "submitted": 9,
+          "total": 20,
+          "rate_pct": 45.0,
+          "missed_dates": "2026-04-09, 2026-04-11, 2026-04-12, 2026-04-15, 2026-04-17, 2026-04-21, 2026-04-23, 2026-04-24, 2026-04-28, 2026-04-30, 2026-05-02"
+        },
+        {
+          "member": "David",
+          "submitted": 9,
+          "total": 18,
+          "rate_pct": 50.0,
+          "missed_dates": "2026-04-10, 2026-04-15, 2026-04-16, 2026-04-18, 2026-04-22, 2026-04-23, 2026-04-25, 2026-04-29, 2026-05-01"
+        }
+      ],
+      "task_breakdown": [
+        {
+          "member": "David",
+          "total_tasks": 2,
+          "done": 1,
+          "in_progress": 1,
+          "avg_days_to_complete": 4.0
+        },
+        {
+          "member": "Eva",
+          "total_tasks": 2,
+          "done": 1,
+          "in_progress": 1,
+          "avg_days_to_complete": 6.0
+        }
+      ],
+      "score_delta": 0.0,
+      "trend": "STABLE",
+      "alert": {
+        "level": "WARNING",
+        "triggered": true,
+        "hints": [
+          "Low task completion (50.0%)",
+          "Low task velocity (50.0%)",
+          "Poor EOD consistency (47.5%)",
+          "Small team (2 members)",
+          "Low EOD rate: Eva, David"
+        ]
+      }
+    },
+    {
+      "project_id": 3,
+      "project_name": "Auth Service Overhaul",
+      "composite_score": 7.2,
+      "dimensions": {
+        "completion": 6.0,
+        "velocity": 8.0,
+        "eod": 8.0,
+        "team_size": 4.0,
+        "deadline": 10.0
+      },
+      "raw_metrics": {
+        "completion_pct": 66.67,
+        "velocity_pct": 77.78,
+        "eod_consistency": 80.0,
+        "team_size": 2,
+        "deadline": "2026-07-30",
+        "days_to_deadline": 85
+      },
+      "project_status": "in_progress",
+      "member_eod": [
+        {
+          "member": "Frank",
+          "submitted": 16,
+          "total": 20,
+          "rate_pct": 80.0,
+          "missed_dates": "2026-04-09, 2026-04-15, 2026-04-22, 2026-04-28"
+        },
+        {
+          "member": "Grace",
+          "submitted": 16,
+          "total": 20,
+          "rate_pct": 80.0,
+          "missed_dates": "2026-04-10, 2026-04-16, 2026-04-24, 2026-04-29"
+        }
+      ],
+      "task_breakdown": [
+        {
+          "member": "Frank",
+          "total_tasks": 3,
+          "done": 2,
+          "in_progress": 1,
+          "avg_days_to_complete": 4.5
+        },
+        {
+          "member": "Grace",
+          "total_tasks": 3,
+          "done": 2,
+          "in_progress": 1,
+          "avg_days_to_complete": 6.5
+        }
+      ],
+      "score_delta": 0.0,
+      "trend": "STABLE",
+      "alert": {
+        "level": "OK",
+        "triggered": false,
+        "hints": [
+          "Small team (2 members)"
+        ]
+      }
+    }
+  ]
+}

@@ -1,4 +1,8 @@
-"""agent/scoring.py – configurable rule-based scoring 1-10"""
+"""agent/scoring.py – configurable rule-based scoring 1-10.
+
+v3 change: 'milestone_pct' renamed to 'completion_pct' throughout.
+           'milestone' weight key kept in rules.json for backward compat.
+"""
 import json
 import os
 from datetime import date
@@ -12,16 +16,12 @@ def load_rules() -> dict:
 
 
 def _band_score(value: float, bands: list[dict]) -> float:
-    """
-    bands: list of {min, max, score} dicts – first match wins.
-    value is tested against each band's [min, max] inclusive range.
-    """
     for band in bands:
         lo = band.get("min", float("-inf"))
         hi = band.get("max", float("inf"))
         if lo <= value <= hi:
             return float(band["score"])
-    return 1.0  # fallback worst score
+    return 1.0
 
 
 def _deadline_days(deadline_str: str | None) -> int | None:
@@ -38,23 +38,22 @@ def score_project(metrics: dict, rules: dict | None = None) -> dict:
     if rules is None:
         rules = load_rules()
 
+    days_left = _deadline_days(metrics.get("deadline"))
+
     # ── Dimension scores ──────────────────────────────────────────────────────
-    milestone_score  = _band_score(metrics["milestone_pct"],   rules["milestone_bands"])
+    completion_score = _band_score(metrics["completion_pct"],  rules["milestone_bands"])
     velocity_score   = _band_score(metrics["velocity_pct"],    rules["velocity_bands"])
     eod_score        = _band_score(metrics["eod_consistency"],  rules["eod_bands"])
     team_score       = _band_score(metrics["team_size"],        rules["team_size_bands"])
-
-    days_left = _deadline_days(metrics.get("deadline"))
-    deadline_score = (
+    deadline_score   = (
         _band_score(days_left, rules["deadline_bands"])
-        if days_left is not None
-        else 5.0          # neutral if no deadline
+        if days_left is not None else 5.0
     )
 
     # ── Weighted composite ────────────────────────────────────────────────────
     w = rules["weights"]
     composite = (
-        w["milestone"]  * milestone_score  +
+        w["milestone"]  * completion_score +
         w["velocity"]   * velocity_score   +
         w["eod"]        * eod_score        +
         w["team_size"]  * team_score       +
@@ -63,24 +62,28 @@ def score_project(metrics: dict, rules: dict | None = None) -> dict:
     composite = round(min(10.0, max(1.0, composite)), 2)
 
     return {
-        "project_id":       metrics["project_id"],
-        "project_name":     metrics["project_name"],
-        "composite_score":  composite,
+        "project_id":      metrics["project_id"],
+        "project_name":    metrics["project_name"],
+        "composite_score": composite,
         "dimensions": {
-            "milestone":  round(milestone_score, 2),
-            "velocity":   round(velocity_score, 2),
-            "eod":        round(eod_score, 2),
-            "team_size":  round(team_score, 2),
-            "deadline":   round(deadline_score, 2),
+            "completion": round(completion_score, 2),
+            "velocity":   round(velocity_score,   2),
+            "eod":        round(eod_score,         2),
+            "team_size":  round(team_score,        2),
+            "deadline":   round(deadline_score,    2),
         },
         "raw_metrics": {
-            "milestone_pct":   metrics["milestone_pct"],
-            "velocity_pct":    metrics["velocity_pct"],
-            "eod_consistency": metrics["eod_consistency"],
-            "team_size":       metrics["team_size"],
-            "deadline":        metrics.get("deadline"),
+            "completion_pct":   metrics["completion_pct"],
+            "velocity_pct":     metrics["velocity_pct"],
+            "eod_consistency":  metrics["eod_consistency"],
+            "team_size":        metrics["team_size"],
+            "deadline":         metrics.get("deadline"),
             "days_to_deadline": days_left,
         },
+        # pass-through detail panels
+        "project_status": metrics.get("project_status", "in_progress"),
+        "member_eod":     metrics.get("member_eod", []),
+        "task_breakdown": metrics.get("task_breakdown", []),
     }
 
 
