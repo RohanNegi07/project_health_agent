@@ -1,4 +1,4 @@
-# 🏥 Project Health Scoring Agent
+# Project Health Scoring Agent
 
 > An autonomous Python agent that ingests live ERP data, scores every project on five health dimensions, tracks trends over time, raises alerts, and renders a terminal dashboard — all driven by a single JSON config file.
 
